@@ -4,7 +4,7 @@ class Accident(models.Model):
 
     STATUS_CHOICES = [
         ('new', 'Нове'),
-        ('proccesing', 'В обробці'),
+        ('processing', 'В обробці'),
         ('approved', 'Підтверджено'),
         ('rejected', 'Відхилено'),
     ]
