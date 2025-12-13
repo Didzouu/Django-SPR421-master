@@ -1,0 +1,17 @@
+{% extends 'products/layout.html' %}
+
+{% block title %}ДТП #{{ product.id }}{% endblock %}
+
+{% block content %}
+<h2>ДТП #{{ product.id }}</h2>
+
+<ul class="list-group">
+<li class="list-group-item"><b>Водій 1:</b> {{ product.driver1_name }}</li>
+<li class="list-group-item"><b>Водій 2:</b> {{ product.driver2_name }}</li>
+<li class="list-group-item"><b>Місце:</b> {{ product.location }}</li>
+<li class="list-group-item"><b>Пошкодження:</b> {{ product.damage_description }}</li>
+<li class="list-group-item"><b>Статус:</b> {{ product.get_status_display }}</li>
+</ul>
+
+<a href="/" class="btn btn-secondary mt-3">⬅ Назад</a>
+{% endblock %}

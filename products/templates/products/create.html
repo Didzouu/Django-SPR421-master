@@ -1,0 +1,13 @@
+{% extends 'products/layout.html' %}
+
+{% block content %}
+<h2>Оформлення ДТП</h2>
+
+<form menthod="post">
+    % csrf_token %
+    <input type="text" name="driver1_name" placeholder="Водій 1" required>
+    <input type="text" name="driver2_name" placeholder="Водій 2" required>
+    <input type="text" name="location" placeholder="Місце ДТП" required>
+    <button type="submit">Зберегти</button>
+</form>
+{% endblock %}

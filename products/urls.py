@@ -1,7 +1,8 @@
 from django.urls import path
-
-from products import views
+from .views import *
 
 urlpatterns = [
-    path('', views.index),
+    path('', index),
+    path('<int:id>/', detail),
+    path('create/', accident_create, name='accident_create'),
 ]
