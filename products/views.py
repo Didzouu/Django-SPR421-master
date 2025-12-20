@@ -1,16 +1,16 @@
 from django.shortcuts import redirect, render, get_object_or_404
-from .models import Accident
+
+from products.forms.product import AccidentForm
+from products.models import Accident
 
 def accident_create(request):
     if request.method == 'POST':
-        Accident.objects.create(
-            driver1_name=request.POST['driver1_name'],
-            driver2_name=request.POST['driver2_name'],
-            location=request.POST['location'],
-            status='new'
-        )
-        return redirect('index')
-    return render(request, 'products/create.html')
+        product_form = AccidentForm(request.POST)
+        if product_form.is_valid():
+            product_form.save()
+            return redirect('index')
+    product_form = AccidentForm()
+    return render(request, 'products/create.html', {'form': product_form})
 
 def index(request):
     products = Accident.objects.all()

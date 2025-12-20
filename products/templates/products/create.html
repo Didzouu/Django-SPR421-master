@@ -2,12 +2,27 @@
 
 {% block content %}
 <h2>Оформлення ДТП</h2>
-
-<form menthod="post">
+{% if form.errors %} <div class="alert alert-danger alert-dismissible fade show" role="alert"> <h5 class="alert-heading">Please fix the following errors:</h5> <ul class="mb-0"> {% for field, errors in form.errors.items %} {% if field == '__all__' %} {% for error in errors %} <li>{{ error }}</li> {% endfor %} {% else %} {% for error in errors %} <li> {{ error }}</li> {% endfor %} {% endif %} {% endfor %} </ul> <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> </div> {% endif %}
+<form method="post" enctype="multipart/form-data">
     {% csrf_token %}
-    <input type="text" name="driver1_name" placeholder="Водій 1" required>
-    <input type="text" name="driver2_name" placeholder="Водій 2" required>
-    <input type="text" name="location" placeholder="Місце ДТП" required>
-    <button type="submit">Зберегти</button>
+    {% if form.non_field_errors %} 
+        <div class="alert alert-danger"> 
+            {{ form.non_field_errors }} 
+        </div> 
+    {% endif %}
+    <div class="form-group">
+        {% for field in form %}
+          <div class="mb-3">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+              <div class="invalid-feedback d-block">
+                {{ field.errors }}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+      <button type="submit" class="btn btn-primary">Create Product</button>
 </form>
 {% endblock %}
