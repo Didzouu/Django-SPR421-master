@@ -6,27 +6,28 @@
 <h2 class="mb-3">Список оформлених ДТП</h2>
 
 <table class="table table-bordered table-striped">
-<thead class="table-dark">
-<tr>
-<th>ID</th>
-<th>Водії</th>
-<th>Місце</th>
-<th>Статус</th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-{% for a in products %}
-<tr>
-<td>{{ a.id }}</td>
-<td>{{ a.driver1_name }} / {{ a.driver2_name }}</td>
-<td>{{ a.location }}</td>
-<td>{{ a.get_status_display }}</td>
-<td>
-<a class="btn btn-sm btn-primary" href="/{{ a.id }}/">Деталі</a>
-</td>
-</tr>
-{% endfor %}
-</tbody>
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Водії</th>
+            <th>Місце</th>
+            <th>Статус</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in products %}
+        <tr>
+            <td>{{ a.id }}</td>
+            <td>{{ a.driver1_name }} / {{ a.driver2_name }}</td>
+            <td>{{ a.location }}</td>
+            <td>{{ a.get_status_display }}</td>
+            <td>div                <a href="{% url 'accident_delete' a.id %}" class="btn btn-danger btn-sm"
+                    onclick="return confirm('Ви впевнені що хочете видалити ДТП?');">Видалити</a>
+                <a class="btn btn-sm btn-primary" href="/{{ a.id }}/">Деталі</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
 </table>
 {% endblock %}

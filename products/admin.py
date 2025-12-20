@@ -7,5 +7,12 @@ class AccidentAdmin(admin.ModelAdmin):
         'driver1_name',
         'driver2_name',
         'accident_date',
-        'location'
+        'location', 
+        'accident_date',
+        'status',
+        'created_at'
     )
+
+    list_filter = ('status', 'accident_date',)
+    search_fields = ('driver1_name', 'driver2_name', 'location')
+    ordering = ('-created_at',)
