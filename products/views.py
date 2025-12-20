@@ -1,4 +1,4 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import redirect, render, get_object_or_404
 from .models import Accident
 
 def accident_create(request):
@@ -19,3 +19,8 @@ def index(request):
 def detail(request, id):
     product = get_object_or_404(Accident, id=id)
     return render(request, 'products/detail.html', {'product': product})
+
+def accident_delete(request, id):
+    accident = get_object_or_404(Accident, id=id)
+    accident.delete()
+    return redirect('index')
